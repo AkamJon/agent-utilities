@@ -1,0 +1,4 @@
+{
+  // Same Markdown style as the goldload repos: long lines, no blank line under headings, compact generated tables.
+  "config": { "MD013": false, "MD022": false, "MD032": false, "MD060": false }
+}

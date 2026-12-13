@@ -2,6 +2,8 @@
 # One row per command. Category: search, lint, data, scan, network, helpers (render.py lists them in that order).
 # macOS/Windows: brew:<formula>, cask:<tap/cask>, winget:<Id>, scoop:<name>, uvx:<package>, npx:<package>; - when it has no build for that platform; empty when not checked yet.
 # Agent note: a short, generic rule for agents (no company-specific content; this repo is public). Never use | in a field.
+# Start a `; `-separated part of a note with `guardrail: ` when it restricts agents rather than says how to run the tool;
+# render.py agents --no-guardrails leaves those parts out (the personal machines), and the default keeps them.
 rg|search|fast recursive grep (ripgrep)|brew:ripgrep|winget:BurntSushi.ripgrep.MSVC|prefer your built-in file read/search/edit tools; otherwise use `rg`/`fd`
 fd|search|fast, friendlier find|brew:fd|winget:sharkdp.fd|
 ast-grep|search|search and rewrite code by syntax tree (also installed as `sg`)|brew:ast-grep|winget:ast-grep.ast-grep|use it when a match depends on code structure (e.g. a call pattern across Python/TS/Go); use `rg` for plain text and for languages it has no grammar for, such as zsh
@@ -32,19 +34,19 @@ mlr|data|fast CSV, TSV and JSON processing (Miller)|brew:miller|winget:Miller.Mi
 qsv|data|fast CSV toolkit for very large files|brew:qsv||
 pandoc|data|converts between Markdown, Word, HTML and more|brew:pandoc|winget:JohnMacFarlane.Pandoc|
 pdftotext|data|extracts text from PDFs (poppler, with pdfinfo and friends)|brew:poppler|winget:oschwartz10612.Poppler|
-gitleaks|scan|finds committed secrets|brew:gitleaks|winget:Gitleaks.Gitleaks|run `gitleaks git --staged` before committing; scan only your own code
-semgrep|scan|static analysis|brew:semgrep||always `--metrics=off` with an explicit `--config` (e.g. `p/default`), never --config auto
+gitleaks|scan|finds committed secrets|brew:gitleaks|winget:Gitleaks.Gitleaks|run `gitleaks git --staged` before committing; guardrail: scan only your own code
+semgrep|scan|static analysis|brew:semgrep||guardrail: always `--metrics=off` with an explicit `--config` (e.g. `p/default`), never --config auto
 trivy|scan|vulnerability scans of images, filesystems and infrastructure as code|brew:trivy|winget:AquaSecurity.Trivy|
 grype|scan|vulnerability scans of images and filesystems (Anchore)|brew:grype|winget:Anchore.Grype|
 syft|scan|software bills of materials (Anchore)|brew:syft|winget:Anchore.Syft|
-osv-scanner|scan|checks lockfiles against osv.dev|brew:osv-scanner|winget:Google.OSVScanner|sends package names and versions to osv.dev; ask first for internal-only packages
+osv-scanner|scan|checks lockfiles against osv.dev|brew:osv-scanner|winget:Google.OSVScanner|sends package names and versions to osv.dev; guardrail: ask first for internal-only packages
 step|network|inspect certificates and chains|brew:step|winget:Smallstep.step|e.g. `step certificate inspect https://host`
-testssl.sh|network|full TLS configuration test|brew:testssl||only against hosts the user has confirmed are authorized targets
+testssl.sh|network|full TLS configuration test|brew:testssl||guardrail: only against hosts the user has confirmed are authorized targets
 grpcurl|network|curl for gRPC|brew:grpcurl|winget:fullstorydev.grpcurl|
 websocat|network|WebSocket client|brew:websocat||
 magick|helpers|resize or crop images (ImageMagick)|brew:imagemagick|winget:ImageMagick.ImageMagick|shrink screenshots before attaching them
-exiftool|helpers|reads and strips image metadata|brew:exiftool|winget:OliverBetz.ExifTool|strip metadata from screenshots before sharing them
-tmux|helpers|terminal sessions for interactive and long-running programs|brew:tmux|-|only on your own socket (`tmux -L agent ...`), never the user's sessions; kill that server when done
+exiftool|helpers|reads and strips image metadata|brew:exiftool|winget:OliverBetz.ExifTool|guardrail: strip metadata from screenshots before sharing them
+tmux|helpers|terminal sessions for interactive and long-running programs|brew:tmux|-|guardrail: only on your own socket (`tmux -L agent ...`), never the user's sessions; guardrail: kill that server when done
 sponge|helpers|soak up stdin before writing a file, plus ts, vipe and more (moreutils)|brew:moreutils|-|
 pv|helpers|progress bars for pipes|brew:pv||
 entr|helpers|reruns a command when files change|brew:entr|-|

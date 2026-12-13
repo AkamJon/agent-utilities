@@ -90,6 +90,8 @@ def load_tools() -> list[Tool]:
                 "cask",
                 "winget",
                 "scoop",
+                "pipx",
+                "npm",
                 "uvx",
                 "npx",
             ):

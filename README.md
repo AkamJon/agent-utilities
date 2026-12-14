@@ -76,7 +76,7 @@ the block keeps them, unmarked.
 | `pdftotext` | extracts text from PDFs (poppler, with pdfinfo and friends) | `brew:poppler` | `winget:oschwartz10612.Poppler` |  |
 | **Scanners (only on the user's own code and images)** | | | | |
 | `gitleaks` | finds committed secrets | `brew:gitleaks` | `winget:Gitleaks.Gitleaks` | *guardrail:* run `gitleaks git --staged` before committing; *guardrail:* scan only your own code |
-| `semgrep` | static analysis | `brew:semgrep` |  | pass `--metrics=off` with an explicit `--config` (e.g. `p/default`); *guardrail:* never --config auto |
+| `semgrep` | static analysis | `brew:semgrep` |  | *guardrail:* always `--metrics=off` with an explicit `--config` (e.g. `p/default`), never --config auto |
 | `trivy` | vulnerability scans of images, filesystems and infrastructure as code | `brew:trivy` | `winget:AquaSecurity.Trivy` |  |
 | `grype` | vulnerability scans of images and filesystems (Anchore) | `brew:grype` | `winget:Anchore.Grype` |  |
 | `syft` | software bills of materials (Anchore) | `brew:syft` | `winget:Anchore.Syft` |  |
@@ -89,7 +89,7 @@ the block keeps them, unmarked.
 | **Images, terminal sessions, and shell helpers** | | | | |
 | `magick` | resize or crop images (ImageMagick) | `brew:imagemagick` | `winget:ImageMagick.ImageMagick` |  |
 | `exiftool` | reads and strips image metadata | `brew:exiftool` | `winget:OliverBetz.ExifTool` | *guardrail:* strip metadata from screenshots before sharing them |
-| `tmux` | terminal sessions for interactive and long-running programs | `brew:tmux` | none | use your own socket (`tmux -L agent ...`) and kill that server when done; *guardrail:* never touch the user's sessions |
+| `tmux` | terminal sessions for interactive and long-running programs | `brew:tmux` | none | *guardrail:* only on your own socket (`tmux -L agent ...`), never the user's sessions; *guardrail:* kill that server when done |
 | `sponge` | soak up stdin before writing a file, plus ts, vipe and more (moreutils) | `brew:moreutils` | none |  |
 | `watchexec` | reruns a command when files change | `brew:watchexec` | `winget:watchexec.watchexec` |  |
 | `just` | per-project command runner (a justfile) | `brew:just` | `winget:Casey.Just` |  |
